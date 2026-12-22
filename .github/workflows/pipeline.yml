@@ -32,11 +32,13 @@ jobs:
         if: github.event_name != 'pull_request'
         run: bash security/scan-secrets.sh
 
-      - name: Scan tracked files and every commit of this pull request
+      - name: Scan files and every commit of this pull request (scanner taken from main)
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: bash security/scan-secrets.sh --history "$BASE_SHA"
+        run: |
+          git show "$BASE_SHA:security/scan-secrets.sh" > "$RUNNER_TEMP/scan-secrets.sh"
+          bash "$RUNNER_TEMP/scan-secrets.sh" --history "$BASE_SHA"
 
   unit-test:
     name: unit-test

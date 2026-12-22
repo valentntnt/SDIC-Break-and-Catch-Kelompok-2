@@ -21,6 +21,9 @@ RULES=(
   "Private key"         ""   "-----BEGIN [A-Z ]*PRIVATE KEY-----"
   "Password in URL"     ""   "[a-zA-Z][a-zA-Z0-9+.-]*://[^/:@[:space:]]+:[^/@[:space:]]+@"
   "Hardcoded secret"    "-i" "(password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)[a-z0-9_]*[\"']?[[:space:]]*[:=][[:space:]]*[\"'][^\"'[:space:]$][^\"'[:space:]]{7,}[\"']"
+  "Secret prefix fragment"        ""   "[\"'](sk_live_|sk_test_|AKIA|ghp_|gho_|github_pat_|xox[abprs]-|AIza|glpat-)[A-Za-z0-9_-]{0,12}[\"']"
+  "Secret built by concatenation" "-i" "(password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)[a-z0-9_]*[[:space:]]*[:=][[:space:]]*[A-Za-z0-9_.\"'-]+[[:space:]]*\+[[:space:]]*[A-Za-z0-9_.\"']"
+  "Encoded literal decoded at runtime" "" "(atob|b64decode)\([[:space:]]*[\"']|Buffer\.from\([[:space:]]*[\"'][A-Za-z0-9+/=]{8,}[\"'][[:space:]]*,[[:space:]]*[\"']base64[\"']"
 )
 
 findings=0
